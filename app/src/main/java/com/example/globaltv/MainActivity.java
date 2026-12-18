@@ -98,7 +98,7 @@ public class MainActivity extends Activity {
         side.addView(title, new LinearLayout.LayoutParams(-1, dp(36)));
 
         TextView sub = new TextView(this);
-        sub.setText("GLOBAL TV  ·  内置全球公开频道");
+        sub.setText("GLOBAL TV  ·  150个频道 / 大陆IP与Wi-Fi直连分区");
         sub.setTextSize(11);
         sub.setTextColor(Color.rgb(130, 157, 183));
         side.addView(sub, new LinearLayout.LayoutParams(-1, dp(24)));
@@ -172,7 +172,7 @@ public class MainActivity extends Activity {
         screen.addView(playerView, new FrameLayout.LayoutParams(-1, -1));
 
         welcome = new TextView(this);
-        welcome.setText("全球电视\n\n已内置多个国家和地区的公开免费频道\n\n请在左侧选择国家，再选择频道开始播放\n\n遥控器：方向键选择，确认键播放");
+        welcome.setText("全球电视  1.2.0\n\n已内置150个频道：央视官方直播专区 + 国际公开频道\n\n中国大陆IP专区：央视网官方页面；海外网络可能需要中国大陆节点\n\n普通Wi-Fi直连专区：国际公开HLS频道；在中国大陆可能受网络或地区限制\n\n请在左侧先选线路分区，再选国家和频道\n\n遥控器：方向键选择，确认键播放");
         welcome.setTextColor(Color.rgb(190, 205, 220));
         welcome.setTextSize(18);
         welcome.setGravity(Gravity.CENTER);
