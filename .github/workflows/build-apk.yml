@@ -3,7 +3,10 @@ name: Build GlobalTV APK
 on:
   push:
     paths:
-      - "GlobalTV_Android_Project.zip"
+      - "app/**"
+      - "build.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch:
 
@@ -36,15 +39,10 @@ jobs:
         with:
           gradle-version: "7.5.1"
 
-      - name: Unpack project
-        run: unzip -q GlobalTV_Android_Project.zip -d build-src
-
       - name: Configure Maven Central mirror
         run: |
           sed -i "s#mavenCentral()#maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }#g" settings.gradle
-          echo "Configured Google-hosted Maven Central mirror"
           cat settings.gradle
-        working-directory: build-src/GlobalTV_Android_Project
 
       - name: Build debug APK
         run: |
@@ -53,27 +51,24 @@ jobs:
             if gradle --no-daemon --stacktrace :app:assembleDebug; then
               exit 0
             fi
-            if [ "$attempt" -lt 3 ]; then
-              sleep $((attempt * 20))
-            fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
           done
           exit 1
-        working-directory: build-src/GlobalTV_Android_Project
 
       - name: Verify APK exists
-        run: test -s build-src/GlobalTV_Android_Project/app/build/outputs/apk/debug/app-debug.apk
+        run: test -s app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
           name: GlobalTV-Android9-debug-APK
-          path: build-src/GlobalTV_Android_Project/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
 
       - name: Enable KVM for Android emulator
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=/dev/kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
@@ -86,7 +81,7 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: adb install -r build-src/GlobalTV_Android_Project/app/build/outputs/apk/debug/app-debug.apk && adb shell am force-stop com.example.globaltv && adb shell am start -n com.example.globaltv/.MainActivity && sleep 12 && adb shell pidof com.example.globaltv && adb shell screencap -p /sdcard/globaltv-main.png && adb pull /sdcard/globaltv-main.png build-src/globaltv-main.png && adb logcat -d -v time > build-src/globaltv-logcat.txt && ! grep -q "FATAL EXCEPTION" build-src/globaltv-logcat.txt
+          script: adb install -r app/build/outputs/apk/debug/app-debug.apk && adb shell am force-stop com.example.globaltv && adb shell am start -n com.example.globaltv/.MainActivity && sleep 12 && adb shell pidof com.example.globaltv && adb shell uiautomator dump /sdcard/globaltv-window.xml && adb pull /sdcard/globaltv-window.xml globaltv-window.xml && grep -q 'NHK World-Japan' globaltv-window.xml && adb shell screencap -p /sdcard/globaltv-main.png && adb pull /sdcard/globaltv-main.png globaltv-main.png && adb logcat -d -v time > globaltv-logcat.txt && ! grep -q "FATAL EXCEPTION" globaltv-logcat.txt
 
       - name: Upload emulator screenshot and logs
         if: always()
@@ -94,7 +89,8 @@ jobs:
         with:
           name: GlobalTV-Android9-emulator-check
           path: |
-            build-src/globaltv-main.png
-            build-src/globaltv-logcat.txt
+            globaltv-main.png
+            globaltv-window.xml
+            globaltv-logcat.txt
           if-no-files-found: ignore
           retention-days: 14
