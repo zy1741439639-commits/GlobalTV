@@ -355,11 +355,15 @@ public class MainActivity extends Activity {
                 playerView.setPlayer(player);
                 player.addListener(new Player.Listener() {
                     @Override public void onPlayerError(PlaybackException error) {
+                        android.util.Log.e("GlobalTVPlayback", "PLAYBACK_ERROR:" + currentChannel, error);
                         status.setText("播放失败：" + currentChannel + "（可能离线、地区受限或编码不兼容）");
                     }
                     @Override public void onPlaybackStateChanged(int state) {
                         if (state == Player.STATE_BUFFERING) status.setText("正在缓冲：" + currentChannel);
-                        else if (state == Player.STATE_READY) status.setText("正在播放：" + currentChannel);
+                        else if (state == Player.STATE_READY) {
+                            android.util.Log.i("GlobalTVPlayback", "PLAYBACK_READY:" + currentChannel);
+                            status.setText("正在播放：" + currentChannel);
+                        }
                     }
                 });
             }
@@ -389,7 +393,8 @@ public class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
-                status.setText("央视官方页面已加载：" + currentChannel + "；若视频区空白，请更新系统 WebView 或使用央视影音官方客户端");
+                android.util.Log.i("GlobalTVPlayback", "WEB_PAGE_LOADED:" + currentChannel + ":" + url);
+                status.setText("官方页面已加载：" + currentChannel + "；若视频区空白，请更新系统 WebView 或使用官方客户端");
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) status.setText("官方页面加载失败，请检查网络或地区限制");
