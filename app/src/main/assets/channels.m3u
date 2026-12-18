@@ -194,8 +194,6 @@ https://n18syndication.akamaized.net/bpk-tv/News18_Bihar_Jharkhand_NW18_MOB/outp
 https://n18syndication.akamaized.net/bpk-tv/News18_JKLH_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Gujarati
 https://n18syndication.akamaized.net/bpk-tv/News18_Gujarati_NW18_MOB/output01/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 India
-https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Kannada
 https://n18syndication.akamaized.net/bpk-tv/News18_Kannada_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Madhya Pradesh
@@ -234,8 +232,6 @@ https://d1msejlow1t3l4.cloudfront.net/fta/sudarshan/playlist.m3u8
 https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/tv5_nim_https/110322/tv5/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",VTV News
 https://d2lk5u59tns74c.cloudfront.net/out/v1/bbbd0954bad143e783c4bd3ab6ed05bc/index.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",World Punjabi TV
-https://livingindiaottlive.akamaized.net/worldpunjabitv/index.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜意大利",Rai News 24 HD
 https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜南非",WildEarth
@@ -246,3 +242,14 @@ https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 https://live-hls-web-aja.getaj.net/AJA/index.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜波兰",Euronews Polish
 https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
+
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",北京卫视（北京时间官方网页入口）
+web:https://www.btime.com/btv/btvws_index
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",BRTV影视（北京时间官方网页入口）
+web:https://www.btime.com/btv/btvys_index
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",江苏省广播电视总台直播入口（荔枝网）
+web:https://live.jstv.com/
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",上海广播电视台频道入口（SMG官方）
+web:https://www.smg.cn/live/
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",广东广播电视台频道入口（荔枝网官方）
+web:https://gdtv.cn/
