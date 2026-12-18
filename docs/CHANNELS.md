@@ -1,11 +1,11 @@
-# GlobalTV 1.2.0 channel catalogue
+# GlobalTV 1.2.1 channel catalogue
 
 ## Catalogue size and grouping
 
-The bundled M3U now contains 121 entries after removing 29 endpoints that failed the cloud manifest/segment probe:
+The bundled M3U now contains 124 entries after removing endpoints that failed the cloud manifest/segment probe and adding five provincial broadcaster official portal entries:
 
-- 20 official CCTV web-player entries in **中国大陆IP专区（海外可能需中国大陆VPN）**. These open CCTV's own public live pages in the built-in Android WebView, rather than using an unofficial restream.
-- 101 international / free-to-view links in **普通Wi-Fi直连** country groups. These are public HLS endpoints from station/CDN feeds and community-submitted public IPTV listings.
+- 20 official CCTV web-player entries and 5 provincial broadcaster official portal entries in **中国大陆IP专区（海外可能需中国大陆VPN）**. These open CCTV's own public live pages in the built-in Android WebView, rather than using an unofficial restream.
+- 99 international / free-to-view links in **普通Wi-Fi直连** country groups. These are public HLS endpoints from station/CDN feeds and community-submitted public IPTV listings.
 
 The CCTV official live guide lists CCTV-1 through CCTV-17, CCTV-5+, and the CCTV-4 Europe/America feeds:
 https://tv.cctv.com/live/
@@ -26,7 +26,7 @@ That statement is not a guarantee that every channel owner has granted global re
 
 ## Validation
 
-The first 150-entry cloud probe found 101 direct endpoints with a parseable playlist and retrievable media segment, 17 HTTP failures, 12 stream-manifest/read failures, 18 CCTV pages reachable, and 2 CCTV pages timing out. The 29 failing direct endpoints were removed; all 20 CCTV entries were retained because they are official pages (17 responded in the probe, while CCTV-9 and CCTV-14 timed out). The remaining direct sources are 101, not a promise that all can play in every region.
+The first 150-entry cloud probe found 101 direct endpoints with a parseable playlist and retrievable media segment, plus 18 CCTV pages reachable; the failing direct endpoints were removed. A second 121-entry probe found 99 direct streams still passing, 2 direct entries failing (removed), 18 CCTV pages reachable, and CCTV-9/14 timing out. All 20 CCTV official pages remain in the app. Five additional official station portal entries were added for Beijing, Jiangsu, Shanghai and Guangdong stations; these are official web entry pages, not verified raw HLS streams. The remaining 99 direct sources are not guaranteed to play in every region.
 
 The workflow runs scripts/validate_streams.py to check each link for:
 1. HTTP reachability;
