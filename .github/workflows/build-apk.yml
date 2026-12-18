@@ -39,8 +39,25 @@ jobs:
       - name: Unpack project
         run: unzip -q GlobalTV_Android_Project.zip -d build-src
 
+      - name: Configure Maven Central mirror
+        run: |
+          sed -i "s#mavenCentral()#maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }#g" settings.gradle
+          echo "Configured Google-hosted Maven Central mirror"
+          cat settings.gradle
+        working-directory: build-src/GlobalTV_Android_Project
+
       - name: Build debug APK
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt"
+            if gradle --no-daemon --stacktrace :app:assembleDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 20))
+            fi
+          done
+          exit 1
         working-directory: build-src/GlobalTV_Android_Project
 
       - name: Verify APK exists
