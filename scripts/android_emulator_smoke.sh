@@ -46,7 +46,7 @@ while IFS='|' read -r name url; do
   echo "TEST_RESULT=$name:$result" | tee -a "$OUT"
 done <<'CHANNELS'
 NHK World|https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
-France 24 English|https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8
+DW English|https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
 Arirang TV|https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
 CGTN English|https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8
 Al Jazeera English|https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
