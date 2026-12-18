@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "app/**"
+      - "scripts/**"
       - "build.gradle"
       - "settings.gradle"
       - "gradle.properties"
@@ -16,6 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -55,13 +57,18 @@ jobs:
           done
           exit 1
 
-      - name: Verify APK exists
-        run: test -s app/build/outputs/apk/debug/app-debug.apk
+      - name: Verify APK exists and print package metadata
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/33.0.2/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | head -15
+
+      - name: Validate bundled channel links
+        run: python3 scripts/validate_streams.py
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: GlobalTV-Android9-debug-APK
+          name: GlobalTV-Android9-v1.2.0-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -72,7 +79,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Install and launch on Android 9 emulator
+      - name: Android 9 playback smoke tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 28
@@ -81,16 +88,20 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: adb install -r app/build/outputs/apk/debug/app-debug.apk && adb shell am force-stop com.example.globaltv && adb shell am start -n com.example.globaltv/.MainActivity && sleep 12 && adb shell pidof com.example.globaltv && adb shell uiautomator dump /sdcard/globaltv-window.xml && adb pull /sdcard/globaltv-window.xml globaltv-window.xml && grep -q 'NHK World-Japan' globaltv-window.xml && adb shell screencap -p /sdcard/globaltv-main.png && adb pull /sdcard/globaltv-main.png globaltv-main.png && adb logcat -d -v time > globaltv-logcat.txt && ! grep -q "FATAL EXCEPTION" globaltv-logcat.txt
+          script: bash scripts/android_emulator_smoke.sh
 
-      - name: Upload emulator screenshot and logs
+      - name: Upload stream validation, emulator screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: GlobalTV-Android9-emulator-check
+          name: GlobalTV-v1.2.0-validation-report
           path: |
-            globaltv-main.png
-            globaltv-window.xml
+            channel_validation.csv
+            emulator_stream_test.txt
+            globaltv-catalog.xml
+            globaltv-catalog.png
+            cctv-page.xml
+            cctv-page.png
             globaltv-logcat.txt
           if-no-files-found: ignore
           retention-days: 14
