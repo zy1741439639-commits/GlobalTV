@@ -31,7 +31,7 @@ while IFS='|' read -r name url; do
   adb logcat -c </dev/null >/dev/null 2>&1 || true
   adb shell am start -n "$ACTIVITY" --es test_url "$url" </dev/null >> "$OUT" 2>&1 || true
   sleep 10
-  adb logcat -d -s GlobalTVPlayback:I GlobalTVPlayback:E </dev/null > "playback-$file.log" 2>&1 || true
+  adb logcat -d -s GlobalTVPlayback:I </dev/null > "playback-$file.log" 2>&1 || true
   if grep -q "PLAYBACK_READY:" "playback-$file.log"; then
     result="PLAYBACK_READY"
     passed=$((passed + 1))
@@ -57,7 +57,7 @@ adb shell am force-stop "$PACKAGE" </dev/null >/dev/null 2>&1 || true
 adb logcat -c </dev/null >/dev/null 2>&1 || true
 adb shell am start -n "$ACTIVITY" --es test_url "web:https://tv.cctv.com/live/cctv1/index.shtml" </dev/null >> "$OUT" 2>&1 || true
 sleep 15
-adb logcat -d -s GlobalTVPlayback:I GlobalTVPlayback:E </dev/null > cctv-webview.log 2>&1 || true
+adb logcat -d -s GlobalTVPlayback:I </dev/null > cctv-webview.log 2>&1 || true
 if grep -q "WEB_PAGE_LOADED:" cctv-webview.log; then
   echo "TEST_RESULT=CCTV-1 official page:PAGE_LOADED" | tee -a "$OUT"
 else
