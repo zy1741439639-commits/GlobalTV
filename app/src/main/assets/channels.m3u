@@ -1,0 +1,68 @@
+#EXTM3U
+# Publicly available, free-to-view streams. Links may change and regional restrictions may apply.
+
+#EXTINF:-1 tvg-id="NHKWorldJapan.jp@SD" group-title="日本 Japan",NHK World-Japan（日本国际频道）
+https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+#EXTINF:-1 tvg-id="Weathernews.jp@SD" group-title="日本 Japan",Weathernews（日本天气新闻）
+https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8
+
+#EXTINF:-1 tvg-id="ArirangTV.kr@SD" group-title="韩国 South Korea",Arirang TV（阿里郎国际频道）
+https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="KTV.kr@SD" group-title="韩国 South Korea",KTV（韩国公共政策频道）
+https://hlive.ktv.go.kr/live/klive_h.stream/playlist.m3u8
+
+#EXTINF:-1 tvg-id="CGTN.cn@SD" group-title="中国 China",CGTN English（中国国际电视台·英语）
+https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8
+#EXTINF:-1 tvg-id="CGTNDocumentary.cn@SD" group-title="中国 China",CGTN Documentary（中国国际电视台·纪录频道）
+https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8
+
+#EXTINF:-1 tvg-id="France24.fr@English" group-title="法国 France",France 24 English（法兰西24·英语）
+https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="France24.fr@French" group-title="法国 France",France 24 Français（法兰西24·法语）
+https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="AfricanewsEnglish.fr@SD" group-title="法国 France",Africanews English（非洲新闻·英语）
+https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
+#EXTINF:-1 tvg-id="Africa24English.fr@SD" group-title="法国 France",Africa 24 English（非洲24·英语）
+https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8
+
+#EXTINF:-1 tvg-id="DWEnglish.de@SD" group-title="德国 Germany",DW English（德国之声·英语）
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
+#EXTINF:-1 tvg-id="DWArabic.de@SD" group-title="德国 Germany",DW Arabic（德国之声·阿拉伯语）
+https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
+#EXTINF:-1 tvg-id="DWEspanol.de@SD" group-title="德国 Germany",DW Español（德国之声·西班牙语）
+https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8
+
+#EXTINF:-1 tvg-id="GBNews.uk@SD" group-title="英国 United Kingdom",GB News（英国新闻）
+https://hlspackager.akamaized.net/live/DB/GB_NEWS/HLS/GB_NEWS.m3u8
+#EXTINF:-1 tvg-id="SkyNewsInternational.uk@SD" group-title="英国 United Kingdom",Sky News（天空新闻）
+https://linear021-gb-hls1-prd-ak.cdn.skycdp.com/Content/HLS_001_sd/Live/channel(skynews)/index_hd.m3u8
+
+#EXTINF:-1 tvg-id="AlJazeeraEnglish.qa@SD" group-title="卡塔尔 Qatar",Al Jazeera English（半岛电视台·英语）
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-id="AlJazeeraArabic.qa@SD" group-title="卡塔尔 Qatar",Al Jazeera Arabic（半岛电视台·阿拉伯语）
+https://live-hls-web-aja.getaj.net/AJA/index.m3u8
+
+#EXTINF:-1 tvg-id="ABCNews.au@SD" group-title="澳大利亚 Australia",ABC News（澳大利亚广播公司新闻）
+https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
+#EXTINF:-1 tvg-id="SkyNewsExtra1.au@SD" group-title="澳大利亚 Australia",Sky News Extra 1（天空新闻扩展频道）
+https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8
+
+#EXTINF:-1 tvg-id="NASATVPublic.us@SD" group-title="美国 United States",NASA TV Public（美国航空航天局公共频道）
+https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8
+#EXTINF:-1 tvg-id="WeatherNation.us@SD" group-title="美国 United States",WeatherNation（美国天气频道）
+https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
+
+#EXTINF:-1 tvg-id="ABPNews.in@SD" group-title="印度 India",ABP News（印度新闻）
+https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8
+
+#EXTINF:-1 tvg-id="RaiNews24.it@SD" group-title="意大利 Italy",Rai News 24（意大利国家新闻）
+https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8
+
+#EXTINF:-1 tvg-id="CityNewsToronto.ca@SD" group-title="加拿大 Canada",CityNews Toronto（多伦多城市新闻）
+https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8
+
+#EXTINF:-1 tvg-id="WildEarth.za@SD" group-title="南非 South Africa",WildEarth（南非野生动物直播）
+https://wildearth-ono.amagi.tv/playlist/amg01290-wildearth-oando/playlist.m3u8
+
+#EXTINF:-1 tvg-id="TRTWorld.tr@SD" group-title="土耳其 Türkiye",TRT World（土耳其国际频道）
+https://tv-trtworld.live.trt.com.tr/master.m3u8
