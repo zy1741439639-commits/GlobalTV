@@ -26,13 +26,13 @@ failed=0
 while IFS='|' read -r name url; do
   [ -z "$name" ] && continue
   echo "TEST_START=$name" | tee -a "$OUT"
-  timeout 5s adb shell am force-stop "$PACKAGE" >/dev/null 2>&1 || true
-  timeout 5s adb shell am start -n "$ACTIVITY" --es test_url "$url" >> "$OUT" 2>&1 || true
+  timeout 5s adb shell am force-stop "$PACKAGE" </dev/null >/dev/null 2>&1 || true
+  timeout 5s adb shell am start -n "$ACTIVITY" --es test_url "$url" >> "$OUT" 2>&1 </dev/null || true
   result="NO_READY_WITHIN_TIMEOUT"
   for attempt in 1 2 3 4 5 6 7 8 9 10; do
     sleep 1
-    timeout 5s adb shell uiautomator dump /sdcard/globaltv-state.xml >/dev/null 2>&1 || continue
-    timeout 4s adb pull /sdcard/globaltv-state.xml globaltv-state.xml >/dev/null 2>&1 || continue
+    timeout 5s adb shell uiautomator dump /sdcard/globaltv-state.xml </dev/null >/dev/null 2>&1 || continue
+    timeout 4s adb pull /sdcard/globaltv-state.xml globaltv-state.xml </dev/null >/dev/null 2>&1 || continue
     if [ -f globaltv-state.xml ] && grep -q "正在播放" globaltv-state.xml; then
       result="PLAYBACK_READY"
       break
