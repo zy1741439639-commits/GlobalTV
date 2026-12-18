@@ -10,6 +10,12 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.Button;
@@ -54,6 +60,8 @@ public class MainActivity extends Activity {
     private ProgressBar loading;
     private ChannelAdapter adapter;
     private PlayerView playerView;
+    private FrameLayout screen;
+    private WebView webView;
     private ExoPlayer player;
     private String selectedGroup = "全部国家 / 地区";
     private String currentChannel = "";
@@ -65,6 +73,10 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(8, 13, 22));
         buildUi();
         loadBuiltIn();
+        String testUrl = getIntent().getStringExtra("test_url");
+        if (testUrl != null && !testUrl.trim().isEmpty()) {
+            screen.postDelayed(() -> play(new Channel("模拟器测试", "测试", testUrl)), 1200);
+        }
     }
 
     private void buildUi() {
@@ -151,7 +163,7 @@ public class MainActivity extends Activity {
         sl.topMargin = dp(5);
         side.addView(status, sl);
 
-        FrameLayout screen = new FrameLayout(this);
+        screen = new FrameLayout(this);
         screen.setBackgroundColor(Color.BLACK);
         root.addView(screen, new LinearLayout.LayoutParams(0, -1, 1));
         playerView = new PlayerView(this);
@@ -281,7 +293,7 @@ public class MainActivity extends Activity {
                 name = comma >= 0 ? line.substring(comma + 1).trim() : "未命名频道";
                 String g = attr(line, "group-title");
                 group = (g == null || g.trim().isEmpty()) ? "其他" : g;
-            } else if (!line.startsWith("#") && (line.startsWith("http://") || line.startsWith("https://"))) {
+            } else if (!line.startsWith("#") && (line.startsWith("http://") || line.startsWith("https://") || line.startsWith("web:"))) {
                 result.add(new Channel(name == null || name.isEmpty() ? line : name, group, line));
                 name = null;
                 group = "其他";
@@ -316,9 +328,24 @@ public class MainActivity extends Activity {
 
     private void play(Channel channel) {
         try {
+            currentChannel = channel.name;
+            welcome.setVisibility(View.GONE);
+
+            if (channel.url.startsWith("web:")) {
+                if (player != null) player.pause();
+                playerView.setVisibility(View.GONE);
+                ensureWebView();
+                webView.setVisibility(View.VISIBLE);
+                status.setText("正在打开央视官方直播页：" + channel.name);
+                webView.loadUrl(channel.url.substring(4));
+                return;
+            }
+
+            if (webView != null) webView.setVisibility(View.GONE);
+            playerView.setVisibility(View.VISIBLE);
             if (player == null) {
                 DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
-                        .setUserAgent("GlobalTV/1.1 AndroidTV")
+                        .setUserAgent("GlobalTV/1.2 AndroidTV")
                         .setAllowCrossProtocolRedirects(true)
                         .setConnectTimeoutMs(15000)
                         .setReadTimeoutMs(25000);
@@ -328,7 +355,7 @@ public class MainActivity extends Activity {
                 playerView.setPlayer(player);
                 player.addListener(new Player.Listener() {
                     @Override public void onPlayerError(PlaybackException error) {
-                        status.setText("播放失败：该频道可能临时离线、地区受限或编码不兼容");
+                        status.setText("播放失败：" + currentChannel + "（可能离线、地区受限或编码不兼容）");
                     }
                     @Override public void onPlaybackStateChanged(int state) {
                         if (state == Player.STATE_BUFFERING) status.setText("正在缓冲：" + currentChannel);
@@ -336,18 +363,39 @@ public class MainActivity extends Activity {
                     }
                 });
             }
-            currentChannel = channel.name;
             MediaItem.Builder item = new MediaItem.Builder().setUri(channel.url);
             String url = channel.url.toLowerCase(Locale.US);
             if (url.contains(".m3u8") || url.contains("m3u8?")) item.setMimeType(MimeTypes.APPLICATION_M3U8);
             player.setMediaItem(item.build());
             player.prepare();
             player.setPlayWhenReady(true);
-            welcome.setVisibility(View.GONE);
             status.setText("正在打开：" + channel.name);
         } catch (Exception e) {
             showMessage("无法播放：" + safe(e));
         }
+    }
+
+    private void ensureWebView() {
+        if (webView != null) return;
+        webView = new WebView(this);
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setAllowFileAccess(false);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setUserAgentString("Mozilla/5.0 (Linux; Android 9; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
+        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                status.setText("央视官方页面已加载：" + currentChannel + "；若视频区空白，请更新系统 WebView 或使用央视影音官方客户端");
+            }
+            @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) status.setText("官方页面加载失败，请检查网络或地区限制");
+            }
+        });
+        screen.addView(webView, new FrameLayout.LayoutParams(-1, -1));
     }
 
     private String readAll(InputStream in) throws Exception {
@@ -379,6 +427,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (playerView != null) playerView.setPlayer(null);
+        if (webView != null) { webView.stopLoading(); webView.destroy(); webView = null; }
         if (player != null) { player.release(); player = null; }
         super.onDestroy();
     }
