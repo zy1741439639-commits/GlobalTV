@@ -172,7 +172,7 @@ public class MainActivity extends Activity {
         screen.addView(playerView, new FrameLayout.LayoutParams(-1, -1));
 
         welcome = new TextView(this);
-        welcome.setText("全球电视  1.2.0\n\n已内置121个频道：央视官方直播专区 + 国际公开频道\n\n中国大陆IP专区：央视网官方页面；海外网络可能需要中国大陆节点\n\n普通Wi-Fi直连专区：已检测到公开直播清单及首段媒体数据；在中国大陆仍可能受网络或地区限制\n\n请在左侧先选线路分区，再选国家和频道\n\n遥控器：方向键选择，确认键播放");
+        welcome.setText("全球电视  1.2.1\n\n已内置124个入口：央视全套公开直播入口、部分省级台官方网页入口 + 国际公开频道\n\n中国大陆IP专区：央视及部分省级广电官方页面；海外网络可能需要中国大陆节点\n\n普通Wi-Fi直连专区：99条国际公开HLS频道通过云端首段检查；在中国大陆仍可能受网络或地区限制\n\n请在左侧先选线路分区，再选国家和频道\n\n遥控器：方向键选择，确认键播放");
         welcome.setTextColor(Color.rgb(190, 205, 220));
         welcome.setTextSize(18);
         welcome.setGravity(Gravity.CENTER);
