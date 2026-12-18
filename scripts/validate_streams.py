@@ -20,7 +20,7 @@ PLAYLIST = Path("app/src/main/assets/channels.m3u")
 OUT = Path("channel_validation.csv")
 UA = ("Mozilla/5.0 (Linux; Android 9; TV) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-TIMEOUT = 12
+TIMEOUT = 8
 
 def get_bytes(url, limit=262144, range_header=None):
     headers = {
@@ -126,7 +126,7 @@ def main():
     if not rows:
         raise SystemExit("No channels found in " + str(PLAYLIST))
     results = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=18) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=32) as pool:
         futures = [pool.submit(check_one, item) for item in rows]
         for fut in concurrent.futures.as_completed(futures):
             results.append(fut.result())
