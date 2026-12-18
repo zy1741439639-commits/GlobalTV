@@ -10,43 +10,43 @@ https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.
 
 #EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-1 综合
 web:https://tv.cctv.com/live/cctv1/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-2 财经
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-2 财经
 web:https://tv.cctv.com/live/cctv2/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-3 综艺
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-3 综艺
 web:https://tv.cctv.com/live/cctv3/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-4 中文国际（亚洲）
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-4 中文国际（亚洲）
 web:https://tv.cctv.com/live/cctv4/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-4 中文国际（欧洲）
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-4 中文国际（欧洲）
 web:https://tv.cctv.com/live/cctveurope/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-4 中文国际（美洲）
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-4 中文国际（美洲）
 web:https://tv.cctv.com/live/cctvamerica/
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-5 体育
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-5 体育
 web:https://tv.cctv.com/live/cctv5/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-5+ 体育赛事
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-5+ 体育赛事
 web:https://tv.cctv.com/live/cctv5plus/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-6 电影
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-6 电影
 web:https://tv.cctv.com/live/cctv6/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-7 国防军事
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-7 国防军事
 web:https://tv.cctv.com/live/cctv7/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-8 电视剧
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-8 电视剧
 web:https://tv.cctv.com/live/cctv8/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-9 纪录
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-9 纪录
 web:https://tv.cctv.com/live/cctv9/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-10 科教
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-10 科教
 web:https://tv.cctv.com/live/cctv10/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-11 戏曲
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-11 戏曲
 web:https://tv.cctv.com/live/cctv11/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-12 社会与法
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-12 社会与法
 web:https://tv.cctv.com/live/cctv12/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-13 新闻
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-13 新闻
 web:https://tv.cctv.com/live/cctv13/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-14 少儿
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-14 少儿
 web:https://tv.cctv.com/live/cctv14/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-15 音乐
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-15 音乐
 web:https://tv.cctv.com/live/cctv15/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-16 奥林匹克
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-16 奥林匹克
 web:https://tv.cctv.com/live/cctv16/index.shtml
-#EXTINF:-1 group-title="中国大陆官方频道｜央视网（海外可能需中国大陆网络节点）",CCTV-17 农业农村
+#EXTINF:-1 group-title="中国大陆IP专区（海外可能需中国大陆VPN）",CCTV-17 农业农村
 web:https://tv.cctv.com/live/cctv17/index.shtml
 #EXTINF:-1 group-title="普通Wi-Fi直连｜美国",BATV 教育频道
 https://livestream.telvue.com/billerica2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
@@ -54,22 +54,6 @@ https://livestream.telvue.com/billerica2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/pl
 https://livestream.telvue.com/billerica3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜美国",BATV 公共频道
 https://livestream.telvue.com/billerica1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",Bloomfield 政务频道
-https://reflect-batv.cablecast.tv/live-3/live/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",BX Culture
-https://reflect-stream-bronxnet.cablecast.tv/live-7/live/stream-3/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",Monroe 市政频道
-https://reflect-monroe-mi-ci.cablecast.tv/live-1/live/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",HCTV 教育频道
-https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",HCTV 政府频道
-https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-2/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",HCTV 公共频道
-https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-5/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",Monroe 教育频道
-https://reflect-monroe-public-access.cablecast.tv/live-4/live/live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",Monroe 公共频道
-https://reflect-monroe-public-access.cablecast.tv/live-3/live/live.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜美国",Natick 教育频道
 https://livestream.telvue.com/natickpegasus1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜美国",Natick 政府频道
@@ -96,12 +80,8 @@ https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc1us/master.m3u8
 https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc2us/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜美国",QVC 3 美国
 https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc3us/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜美国",ABN China
-https://mediaserver.abnvideos.com/streams/abnchina.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜英国",GB News
 https://amg01076-lightning-amg01076c7-lg-gb-2019.playouts.now.amagi.tv/playlist/amg01076-lightning-gbnews-lggb/playlist.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜英国",MTA1 World
-https://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜英国",QVC UK
 https://qvcuk-live.akamaized.net/hls/live/2097112/qvc/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜英国",QVC UK Beauty
@@ -118,14 +98,6 @@ https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
 https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜德国",DW Russian（德国之声俄语）
 https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜德国",QVC Germany
-https://qvcde-live.akamaized.net/hls/live/2097104/qvc/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜德国",QVC 2 Germany
-https://qvcde-live.akamaized.net/hls/live/2097104/qps/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜德国",QVC Style Germany
-https://qvcde-live.akamaized.net/hls/live/2097104/qby/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜法国",Africa 24 Sport
-https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜法国",Africanews English
 https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜法国",Africanews French
@@ -150,22 +122,10 @@ https://cdn-euronews.akamaized.net/live/eds/euronews-pt/25040/index.m3u8
 https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜法国",Euronews Spanish
 https://cdn-euronews.akamaized.net/live/eds/euronews-es/25053/index.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜法国",France 24 English
-https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜法国",France 24 French
-https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜法国",France 24 Arabic
-https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜法国",France 24 Spanish
-https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_2300.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜法国",Africa 24 English
 https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜日本",NHK World-Japan
 https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜日本",Weathernews
-https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜日本",QVC Japan
-https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜韩国",Arirang TV
 https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜韩国",Arirang UN
@@ -180,8 +140,6 @@ https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3
 https://skynewsau-live.akamaized.net/hls/live/2002691/skynewsau-extra3/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜加拿大",CityNews Calgary
 https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜加拿大",CityNews Edmonton
-https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/Video-2Mbps.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜加拿大",CityNews Toronto
 https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜加拿大",CityNews Vancouver
@@ -240,18 +198,12 @@ https://n18syndication.akamaized.net/bpk-tv/News18_Gujarati_NW18_MOB/output01/ma
 https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Kannada
 https://n18syndication.akamaized.net/bpk-tv/News18_Kannada_NW18_MOB/output01/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Kerala
-https://n18syndication.akamaized.net/bpk-tv/News18_Kerala_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Madhya Pradesh
 https://n18syndication.akamaized.net/bpk-tv/News18_MP_Chhattisgarh_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Marathi
 https://n18syndication.akamaized.net/bpk-tv/News18_Lokmat_NW18_MOB/output01/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Odia
-https://n18syndication.akamaized.net/bpk-tv/News18_Odia_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Punjab Haryana
 https://n18syndication.akamaized.net/bpk-tv/News18_Punjab_Haryana_HP_NW18_MOB/output01/master.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Rajasthan
-https://n18syndication.akamaized.net/bpk-tv/News18_Rajasthan_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Tamil Nadu
 https://n18syndication.akamaized.net/bpk-tv/News18_Tamil_Nadu_NW18_MOB/output01/master.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",News18 Urdu
@@ -280,27 +232,17 @@ https://samsung-republictv.amagi.tv/ts-ap-s1-n1/playlist/samsungin-republictv-sa
 https://d1msejlow1t3l4.cloudfront.net/fta/sudarshan/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",TV5 News
 https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/tv5_nim_https/110322/tv5/playlist.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",V6 News
-https://d1rc86nwwc9fag.cloudfront.net/140622/v6newsdev/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",VTV News
 https://d2lk5u59tns74c.cloudfront.net/out/v1/bbbd0954bad143e783c4bd3ab6ed05bc/index.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜印度",World Punjabi TV
 https://livingindiaottlive.akamaized.net/worldpunjabitv/index.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜印度",Zee News
-https://dknttpxmr0dwf.cloudfront.net/index_57.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜意大利",Rai News 24
-https://rainews1-live.akamaized.net/hls/live/598326/rainews1/rainews1/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜意大利",Rai News 24 HD
 https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜巴西",Record News
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=2116
 #EXTINF:-1 group-title="普通Wi-Fi直连｜南非",WildEarth
 https://wildearth-ono.amagi.tv/playlist/amg01290-wildearth-oando/playlist.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜卡塔尔",Al Jazeera English
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜卡塔尔",Al Jazeera Arabic
 https://live-hls-web-aja.getaj.net/AJA/index.m3u8
-#EXTINF:-1 group-title="普通Wi-Fi直连｜荷兰",Qmusic Netherlands
-https://dpp-qmusicnl-live.akamaized.net/streamx/QmusicNL.m3u8
 #EXTINF:-1 group-title="普通Wi-Fi直连｜波兰",Euronews Polish
 https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8
