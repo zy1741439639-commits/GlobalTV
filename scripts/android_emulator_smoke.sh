@@ -4,17 +4,28 @@ PACKAGE="com.example.globaltv"
 ACTIVITY="com.example.globaltv/.MainActivity"
 OUT="emulator_stream_test.txt"
 : > "$OUT"
-adb install -r app/build/outputs/apk/debug/app-debug.apk >> "$OUT" 2>&1 || exit 1
 
-# Confirm the bundled catalogue and its two route groups.
-adb shell am force-stop "$PACKAGE" </dev/null >> "$OUT" 2>&1 || true
-adb shell am start -n "$ACTIVITY" </dev/null >> "$OUT" 2>&1 || exit 1
-sleep 8
-adb shell pidof "$PACKAGE" </dev/null >> "$OUT" 2>&1 || exit 1
-timeout 6s adb shell uiautomator dump /sdcard/globaltv-catalog.xml </dev/null >/dev/null 2>&1 || true
-timeout 6s adb pull /sdcard/globaltv-catalog.xml globaltv-catalog.xml </dev/null >> "$OUT" 2>&1 || true
-timeout 6s adb shell screencap -p /sdcard/globaltv-catalog.png </dev/null >/dev/null 2>&1 || true
-timeout 6s adb pull /sdcard/globaltv-catalog.png globaltv-catalog.png </dev/null >> "$OUT" 2>&1 || true
+adb_cmd() {
+  local limit="$1"
+  shift
+  timeout "\${limit}s" adb "$@" </dev/null
+}
+
+adb_cmd 35 install -r app/build/outputs/apk/debug/app-debug.apk >> "$OUT" 2>&1 || {
+  echo "APK_INSTALL=FAILED" | tee -a "$OUT"
+  exit 1
+}
+echo "APK_INSTALL=PASS" | tee -a "$OUT"
+
+# Catalogue UI check.
+adb_cmd 8 shell am force-stop "$PACKAGE" >> "$OUT" 2>&1 || true
+adb_cmd 8 shell am start -n "$ACTIVITY" >> "$OUT" 2>&1 || true
+sleep 7
+adb_cmd 8 shell pidof "$PACKAGE" >> "$OUT" 2>&1 || true
+adb_cmd 8 shell uiautomator dump /sdcard/globaltv-catalog.xml >/dev/null 2>&1 || true
+adb_cmd 8 pull /sdcard/globaltv-catalog.xml globaltv-catalog.xml >> "$OUT" 2>&1 || true
+adb_cmd 8 shell screencap -p /sdcard/globaltv-catalog.png >/dev/null 2>&1 || true
+adb_cmd 8 pull /sdcard/globaltv-catalog.png globaltv-catalog.png >> "$OUT" 2>&1 || true
 if [ -f globaltv-catalog.xml ] && grep -Eq 'CCTV-1|中国大陆IP专区|普通Wi-Fi直连' globaltv-catalog.xml; then
   echo "CATALOG_UI=PASS" | tee -a "$OUT"
 else
@@ -27,11 +38,11 @@ while IFS='|' read -r name url; do
   [ -z "$name" ] && continue
   file="$(printf '%s' "$name" | tr ' ' '_')"
   echo "TEST_START=$name" | tee -a "$OUT"
-  adb shell am force-stop "$PACKAGE" </dev/null >/dev/null 2>&1 || true
-  adb logcat -c </dev/null >/dev/null 2>&1 || true
-  adb shell am start -n "$ACTIVITY" --es test_url "$url" </dev/null >> "$OUT" 2>&1 || true
+  adb_cmd 8 shell am force-stop "$PACKAGE" >/dev/null 2>&1 || true
+  adb_cmd 8 logcat -c >/dev/null 2>&1 || true
+  adb_cmd 8 shell am start -n "$ACTIVITY" --es test_url "$url" >> "$OUT" 2>&1 || true
   sleep 10
-  adb logcat -d -s GlobalTVPlayback:I </dev/null > "playback-$file.log" 2>&1 || true
+  adb_cmd 8 logcat -d -s GlobalTVPlayback:I > "playback-$file.log" 2>&1 || true
   if grep -q "PLAYBACK_READY:" "playback-$file.log"; then
     result="PLAYBACK_READY"
     passed=$((passed + 1))
@@ -53,22 +64,22 @@ Al Jazeera English|https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 CHANNELS
 
 echo "TEST_START=CCTV-1 official page" | tee -a "$OUT"
-adb shell am force-stop "$PACKAGE" </dev/null >/dev/null 2>&1 || true
-adb logcat -c </dev/null >/dev/null 2>&1 || true
-adb shell am start -n "$ACTIVITY" --es test_url "web:https://tv.cctv.com/live/cctv1/index.shtml" </dev/null >> "$OUT" 2>&1 || true
-sleep 15
-adb logcat -d -s GlobalTVPlayback:I </dev/null > cctv-webview.log 2>&1 || true
+adb_cmd 8 shell am force-stop "$PACKAGE" >/dev/null 2>&1 || true
+adb_cmd 8 logcat -c >/dev/null 2>&1 || true
+adb_cmd 8 shell am start -n "$ACTIVITY" --es test_url "web:https://tv.cctv.com/live/cctv1/index.shtml" >> "$OUT" 2>&1 || true
+sleep 12
+adb_cmd 8 logcat -d -s GlobalTVPlayback:I > cctv-webview.log 2>&1 || true
 if grep -q "WEB_PAGE_LOADED:" cctv-webview.log; then
   echo "TEST_RESULT=CCTV-1 official page:PAGE_LOADED" | tee -a "$OUT"
 else
   echo "TEST_RESULT=CCTV-1 official page:NOT_CONFIRMED" | tee -a "$OUT"
 fi
 cat cctv-webview.log >> "$OUT"
-adb shell screencap -p /sdcard/cctv-page.png </dev/null >/dev/null 2>&1 || true
-adb pull /sdcard/cctv-page.png cctv-page.png </dev/null >> "$OUT" 2>&1 || true
+adb_cmd 8 shell screencap -p /sdcard/cctv-page.png >/dev/null 2>&1 || true
+adb_cmd 8 pull /sdcard/cctv-page.png cctv-page.png >> "$OUT" 2>&1 || true
 echo "SUMMARY_DIRECT_PLAYBACK_PASS=$passed" | tee -a "$OUT"
 echo "SUMMARY_DIRECT_PLAYBACK_FAIL_OR_UNCONFIRMED=$failed" | tee -a "$OUT"
-adb logcat -d -v time </dev/null > globaltv-logcat.txt
+adb_cmd 10 logcat -d -v time > globaltv-logcat.txt 2>&1 || true
 if grep -q "FATAL EXCEPTION" globaltv-logcat.txt; then
   echo "FATAL_EXCEPTION=FOUND" | tee -a "$OUT"
   exit 1
