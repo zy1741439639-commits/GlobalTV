@@ -6,6 +6,7 @@ OUT="emulator_stream_test.txt"
 : > "$OUT"
 adb install -r app/build/outputs/apk/debug/app-debug.apk >> "$OUT" 2>&1 || exit 1
 
+# Confirm the bundled catalogue loads and the two access groups are shown.
 adb shell am force-stop "$PACKAGE" >> "$OUT" 2>&1 || true
 adb shell am start -n "$ACTIVITY" >> "$OUT" 2>&1 || exit 1
 sleep 10
@@ -20,23 +21,15 @@ else
   echo "CATALOG_UI=NOT_CONFIRMED" | tee -a "$OUT"
 fi
 
-tests=(
-  "NHK World|https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8"
-  "France 24 English|https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8"
-  "Arirang TV|https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8"
-  "CGTN English|https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8"
-  "Al Jazeera English|https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8"
-)
 passed=0
 failed=0
-for spec in "\${tests[@]}"; do
-  name="$(printf '%s' "$spec" | cut -d'|' -f1)"
-  url="$(printf '%s' "$spec" | cut -d'|' -f2-)"
+while IFS='|' read -r name url; do
+  [ -z "$name" ] && continue
   echo "TEST_START=$name" | tee -a "$OUT"
   timeout 5s adb shell am force-stop "$PACKAGE" >/dev/null 2>&1 || true
   timeout 5s adb shell am start -n "$ACTIVITY" --es test_url "$url" >> "$OUT" 2>&1 || true
   result="NO_READY_WITHIN_TIMEOUT"
-  for attempt in $(seq 1 10); do
+  for attempt in 1 2 3 4 5 6 7 8 9 10; do
     sleep 1
     timeout 5s adb shell uiautomator dump /sdcard/globaltv-state.xml >/dev/null 2>&1 || continue
     timeout 4s adb pull /sdcard/globaltv-state.xml globaltv-state.xml >/dev/null 2>&1 || continue
@@ -51,7 +44,13 @@ for spec in "\${tests[@]}"; do
   done
   if [ "$result" = "PLAYBACK_READY" ]; then passed=$((passed + 1)); else failed=$((failed + 1)); fi
   echo "TEST_RESULT=$name:$result" | tee -a "$OUT"
-done
+done <<'CHANNELS'
+NHK World|https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+France 24 English|https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8
+Arirang TV|https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+CGTN English|https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8
+Al Jazeera English|https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+CHANNELS
 
 echo "TEST_START=CCTV-1 official page" | tee -a "$OUT"
 timeout 5s adb shell am force-stop "$PACKAGE" >/dev/null 2>&1 || true
@@ -66,11 +65,12 @@ else
 fi
 timeout 6s adb shell screencap -p /sdcard/cctv-page.png >/dev/null 2>&1 || true
 timeout 6s adb pull /sdcard/cctv-page.png cctv-page.png >> "$OUT" 2>&1 || true
+
 echo "SUMMARY_DIRECT_PLAYBACK_PASS=$passed" | tee -a "$OUT"
 echo "SUMMARY_DIRECT_PLAYBACK_NOT_CONFIRMED=$failed" | tee -a "$OUT"
 adb logcat -d -v time > globaltv-logcat.txt
 if grep -q "FATAL EXCEPTION" globaltv-logcat.txt; then
   echo "FATAL_EXCEPTION=FOUND" | tee -a "$OUT"
-else
-  echo "FATAL_EXCEPTION=NONE" | tee -a "$OUT"
+  exit 1
 fi
+echo "FATAL_EXCEPTION=NONE" | tee -a "$OUT"
