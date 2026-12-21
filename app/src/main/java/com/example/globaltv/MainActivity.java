@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -46,6 +48,8 @@ import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 /** GlobalTV: built-in public live channel catalogue and M3U player. */
 public class MainActivity extends Activity {
@@ -62,7 +66,11 @@ public class MainActivity extends Activity {
     private PlayerView playerView;
     private FrameLayout screen;
     private WebView webView;
+    private TextView playbackOverlay;
     private ExoPlayer player;
+    private Channel lastChannel;
+    private final Handler uiHandler = new Handler(Looper.getMainLooper());
+    private Runnable bufferingTimeout;
     private String selectedGroup = "全部国家 / 地区";
     private String currentChannel = "";
 
@@ -107,13 +115,18 @@ public class MainActivity extends Activity {
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         Button usb = makeButton("U盘导入");
         Button builtin = makeButton("内置频道");
+        Button netTest = makeButton("网络检测");
         buttons.addView(usb, new LinearLayout.LayoutParams(0, dp(43), 1));
         LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, dp(43), 1);
-        b2.leftMargin = dp(6);
+        b2.leftMargin = dp(4);
         buttons.addView(builtin, b2);
+        LinearLayout.LayoutParams b3 = new LinearLayout.LayoutParams(0, dp(43), 1);
+        b3.leftMargin = dp(4);
+        buttons.addView(netTest, b3);
         side.addView(buttons, new LinearLayout.LayoutParams(-1, dp(48)));
         usb.setOnClickListener(v -> chooseFile());
         builtin.setOnClickListener(v -> loadBuiltIn());
+        netTest.setOnClickListener(v -> runNetworkTest());
 
         TextView groupLabel = new TextView(this);
         groupLabel.setText("国家 / 地区");
@@ -168,8 +181,20 @@ public class MainActivity extends Activity {
         root.addView(screen, new LinearLayout.LayoutParams(0, -1, 1));
         playerView = new PlayerView(this);
         playerView.setUseController(true);
-        playerView.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING);
+        playerView.setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER);
         screen.addView(playerView, new FrameLayout.LayoutParams(-1, -1));
+
+        playbackOverlay = new TextView(this);
+        playbackOverlay.setTextColor(Color.WHITE);
+        playbackOverlay.setTextSize(19);
+        playbackOverlay.setGravity(Gravity.CENTER);
+        playbackOverlay.setPadding(dp(28), dp(20), dp(28), dp(20));
+        playbackOverlay.setBackgroundColor(Color.rgb(8, 17, 29));
+        playbackOverlay.setVisibility(View.GONE);
+        playbackOverlay.setOnClickListener(v -> {
+            if (lastChannel != null) play(lastChannel);
+        });
+        screen.addView(playbackOverlay, new FrameLayout.LayoutParams(-1, -1));
 
         welcome = new TextView(this);
         welcome.setText("全球电视  1.2.1\n\n已内置124个入口：央视全套公开直播入口、部分省级台官方网页入口 + 国际公开频道\n\n中国大陆IP专区：央视及部分省级广电官方页面；海外网络可能需要中国大陆节点\n\n普通Wi-Fi直连专区：99条国际公开HLS频道通过云端首段检查；在中国大陆仍可能受网络或地区限制\n\n请在左侧先选线路分区，再选国家和频道\n\n遥控器：方向键选择，确认键播放");
@@ -328,16 +353,27 @@ public class MainActivity extends Activity {
 
     private void play(Channel channel) {
         try {
+            lastChannel = channel;
             currentChannel = channel.name;
+            uiHandler.removeCallbacks(bufferingTimeout);
             welcome.setVisibility(View.GONE);
+            playbackOverlay.setText("正在连接：" + channel.name + "\n\n正在请求直播数据，请稍候…");
+            playbackOverlay.setVisibility(View.VISIBLE);
 
             if (channel.url.startsWith("web:")) {
                 if (player != null) player.pause();
                 playerView.setVisibility(View.GONE);
                 ensureWebView();
                 webView.setVisibility(View.VISIBLE);
-                status.setText("正在打开央视官方直播页：" + channel.name);
+                status.setText("正在打开官方页面：" + channel.name);
                 webView.loadUrl(channel.url.substring(4));
+                bufferingTimeout = () -> {
+                    if (webView != null && webView.getProgress() < 100) {
+                        showOverlayError("网页打开超时：" + channel.name,
+                                "官方网页未能在规定时间内加载。请检查网络、系统 WebView 或该台网页服务。");
+                    }
+                };
+                uiHandler.postDelayed(bufferingTimeout, 20000);
                 return;
             }
 
@@ -345,37 +381,122 @@ public class MainActivity extends Activity {
             playerView.setVisibility(View.VISIBLE);
             if (player == null) {
                 DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
-                        .setUserAgent("GlobalTV/1.2 AndroidTV")
+                        .setUserAgent("Mozilla/5.0 (Linux; Android 9; TV) AppleWebKit/537.36 Chrome/120.0 Safari/537.36")
                         .setAllowCrossProtocolRedirects(true)
-                        .setConnectTimeoutMs(15000)
-                        .setReadTimeoutMs(25000);
+                        .setConnectTimeoutMs(10000)
+                        .setReadTimeoutMs(12000);
                 player = new ExoPlayer.Builder(this)
+                        .setLoadControl(new com.google.android.exoplayer2.DefaultLoadControl.Builder()
+                                .setBufferDurationsMs(1500, 12000, 1000, 1500)
+                                .build())
                         .setMediaSourceFactory(new DefaultMediaSourceFactory(this).setDataSourceFactory(http))
                         .build();
                 playerView.setPlayer(player);
                 player.addListener(new Player.Listener() {
                     @Override public void onPlayerError(PlaybackException error) {
-                        android.util.Log.e("GlobalTVPlayback", "PLAYBACK_ERROR:" + currentChannel, error);
-                        status.setText("播放失败：" + currentChannel + "（可能离线、地区受限或编码不兼容）");
+                        uiHandler.removeCallbacks(bufferingTimeout);
+                        android.util.Log.e("GlobalTVPlayback", "PLAYBACK_ERROR:" + currentChannel
+                                + ":" + error.errorCodeName, error);
+                        String cause = rootCause(error);
+                        showOverlayError("无法播放：" + currentChannel,
+                                "错误类型：" + error.errorCodeName + "\n原因：" + cause
+                                + "\n\n可能原因：直播源拒绝访问、当前网络无法连接该服务器、证书/时间错误，或设备不支持该视频编码。"
+                                + "\n\n点击画面可重试；也可先点左上角“网络检测”。");
                     }
                     @Override public void onPlaybackStateChanged(int state) {
-                        if (state == Player.STATE_BUFFERING) status.setText("正在缓冲：" + currentChannel);
-                        else if (state == Player.STATE_READY) {
+                        if (state == Player.STATE_BUFFERING) {
+                            status.setText("正在缓冲：" + currentChannel);
+                        } else if (state == Player.STATE_READY) {
+                            uiHandler.removeCallbacks(bufferingTimeout);
                             android.util.Log.i("GlobalTVPlayback", "PLAYBACK_READY:" + currentChannel);
                             status.setText("正在播放：" + currentChannel);
+                            playbackOverlay.setVisibility(View.GONE);
+                        } else if (state == Player.STATE_IDLE) {
+                            status.setText("播放器空闲：" + currentChannel);
+                        } else if (state == Player.STATE_ENDED) {
+                            status.setText("频道播放结束：" + currentChannel);
                         }
                     }
                 });
             }
+
             MediaItem.Builder item = new MediaItem.Builder().setUri(channel.url);
             String url = channel.url.toLowerCase(Locale.US);
             if (url.contains(".m3u8") || url.contains("m3u8?")) item.setMimeType(MimeTypes.APPLICATION_M3U8);
             player.setMediaItem(item.build());
             player.prepare();
             player.setPlayWhenReady(true);
-            status.setText("正在打开：" + channel.name);
+            status.setText("正在连接：" + channel.name);
+
+            bufferingTimeout = () -> {
+                if (player != null && player.getPlayWhenReady()
+                        && player.getPlaybackState() == Player.STATE_BUFFERING) {
+                    showOverlayError("连接超时：" + channel.name,
+                            "20秒内没有收到可播放的视频数据。\n\n请点左上角“网络检测”。\n若基础网络正常而直播源检测失败，通常是当前网络无法访问该直播服务器或直播源限制地区。"
+                            + "\n\n点击本区域可重试。");
+                    android.util.Log.w("GlobalTVPlayback", "PLAYBACK_TIMEOUT:" + channel.name);
+                }
+            };
+            uiHandler.postDelayed(bufferingTimeout, 20000);
         } catch (Exception e) {
             showMessage("无法播放：" + safe(e));
+            showOverlayError("播放器启动失败", safe(e));
+        }
+    }
+
+    private void showOverlayError(String title, String detail) {
+        playbackOverlay.setText(title + "\n\n" + detail);
+        playbackOverlay.setVisibility(View.VISIBLE);
+        status.setText(title);
+    }
+
+    private String rootCause(Throwable error) {
+        Throwable t = error;
+        for (int i = 0; i < 8 && t.getCause() != null && t.getCause() != t; i++) t = t.getCause();
+        String msg = t.getMessage();
+        return t.getClass().getSimpleName() + (msg == null ? "" : ": " + msg);
+    }
+
+    private void runNetworkTest() {
+        status.setText("正在检测网络与直播服务器…");
+        playbackOverlay.setText("网络检测中…\n\n正在检查基础网络和 NHK 直播服务器。");
+        playbackOverlay.setVisibility(View.VISIBLE);
+        new Thread(() -> {
+            String base = probeEndpoint("https://www.baidu.com/");
+            String stream = probeEndpoint("https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8");
+            String report = "网络检测结果\n\n基础网络（百度）： " + base
+                    + "\n\n国际直播源（NHK）： " + stream
+                    + "\n\n请拍下此检测结果发给技术支持。";
+            runOnUiThread(() -> {
+                playbackOverlay.setText(report);
+                playbackOverlay.setVisibility(View.VISIBLE);
+                status.setText("网络检测完成");
+            });
+        }, "GlobalTV-Network-Test").start();
+    }
+
+    private String probeEndpoint(String endpoint) {
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(endpoint).openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(7000);
+            connection.setReadTimeout(7000);
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 9; TV) AppleWebKit/537.36 Chrome/120.0 Safari/537.36");
+            connection.setRequestProperty("Range", "bytes=0-511");
+            int code = connection.getResponseCode();
+            InputStream in = (code >= 200 && code < 400) ? connection.getInputStream() : connection.getErrorStream();
+            byte[] b = new byte[512];
+            int n = in == null ? -1 : in.read(b);
+            if (in != null) in.close();
+            String first = n > 0 ? new String(b, 0, n, StandardCharsets.UTF_8).trim() : "";
+            if (endpoint.contains(".m3u8") && !first.startsWith("#EXTM3U") && code < 400)
+                return "HTTP " + code + "，但返回内容不是 HLS 清单";
+            return "HTTP " + code + (n > 0 ? "，已收到数据" : "，无数据");
+        } catch (Exception e) {
+            return e.getClass().getSimpleName() + "：" + (e.getMessage() == null ? "无详细信息" : e.getMessage());
+        } finally {
+            if (connection != null) connection.disconnect();
         }
     }
 
@@ -393,11 +514,17 @@ public class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
+                uiHandler.removeCallbacks(bufferingTimeout);
                 android.util.Log.i("GlobalTVPlayback", "WEB_PAGE_LOADED:" + currentChannel + ":" + url);
                 status.setText("官方页面已加载：" + currentChannel + "；若视频区空白，请更新系统 WebView 或使用官方客户端");
+                playbackOverlay.setVisibility(View.GONE);
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) status.setText("官方页面加载失败，请检查网络或地区限制");
+                if (request.isForMainFrame()) {
+                    uiHandler.removeCallbacks(bufferingTimeout);
+                    showOverlayError("官方页面加载失败：" + currentChannel,
+                            "WebView 错误代码：" + error.getErrorCode() + "\n原因：" + error.getDescription());
+                }
             }
         });
         screen.addView(webView, new FrameLayout.LayoutParams(-1, -1));
@@ -431,6 +558,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        uiHandler.removeCallbacksAndMessages(null);
         if (playerView != null) playerView.setPlayer(null);
         if (webView != null) { webView.stopLoading(); webView.destroy(); webView = null; }
         if (player != null) { player.release(); player = null; }
