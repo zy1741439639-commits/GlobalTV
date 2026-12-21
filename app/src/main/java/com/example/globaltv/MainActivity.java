@@ -397,10 +397,10 @@ public class MainActivity extends Activity {
                     @Override public void onPlayerError(PlaybackException error) {
                         uiHandler.removeCallbacks(bufferingTimeout);
                         android.util.Log.e("GlobalTVPlayback", "PLAYBACK_ERROR:" + currentChannel
-                                + ":" + error.errorCodeName, error);
+                                + ":" + error.errorCode, error);
                         String cause = rootCause(error);
                         showOverlayError("无法播放：" + currentChannel,
-                                "错误类型：" + error.errorCodeName + "\n原因：" + cause
+                                "错误类型：" + error.errorCode + "\n原因：" + cause
                                 + "\n\n可能原因：直播源拒绝访问、当前网络无法连接该服务器、证书/时间错误，或设备不支持该视频编码。"
                                 + "\n\n点击画面可重试；也可先点左上角“网络检测”。");
                     }
