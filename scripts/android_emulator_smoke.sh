@@ -8,7 +8,7 @@ OUT="emulator_stream_test.txt"
 adb_cmd() {
   local limit="$1"
   shift
-  timeout "\${limit}s" adb "$@" </dev/null
+  timeout "${limit}s" adb "$@" </dev/null
 }
 
 adb_cmd 35 install -r app/build/outputs/apk/debug/app-debug.apk >> "$OUT" 2>&1 || {
