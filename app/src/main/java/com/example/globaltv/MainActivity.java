@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
@@ -464,9 +465,13 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             String base = probeEndpoint("https://www.baidu.com/");
             String stream = probeEndpoint("https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8");
-            String report = "网络检测结果\n\n基础网络（百度）： " + base
-                    + "\n\n国际直播源（NHK）： " + stream
-                    + "\n\n请拍下此检测结果发给技术支持。";
+            String report = "网络检测结果（GlobalTV 1.3.0）\\n"
+                    + "设备：" + Build.MANUFACTURER + " " + Build.MODEL
+                    + " / Android " + Build.VERSION.RELEASE + "\\n\\n"
+                    + "基础网络（百度）： " + base
+                    + "\\n\\n国际直播源（NHK）： " + stream
+                    + "\\n\\n若基础网络成功但直播源失败，通常是 DNS、地区访问、TLS 证书或直播服务器限制。"
+                    + "\\n\\n请拍下此检测结果发给技术支持。";
             runOnUiThread(() -> {
                 playbackOverlay.setText(report);
                 playbackOverlay.setVisibility(View.VISIBLE);
