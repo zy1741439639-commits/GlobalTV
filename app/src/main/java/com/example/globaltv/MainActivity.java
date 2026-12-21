@@ -106,7 +106,7 @@ public class MainActivity extends Activity {
         side.addView(title, new LinearLayout.LayoutParams(-1, dp(36)));
 
         TextView sub = new TextView(this);
-        sub.setText("GLOBAL TV  ·  内置频道 / 大陆IP与Wi-Fi直连分区");
+        sub.setText("GLOBAL TV  ·  Android 9 播放诊断版");
         sub.setTextSize(11);
         sub.setTextColor(Color.rgb(130, 157, 183));
         side.addView(sub, new LinearLayout.LayoutParams(-1, dp(24)));
@@ -197,7 +197,7 @@ public class MainActivity extends Activity {
         screen.addView(playbackOverlay, new FrameLayout.LayoutParams(-1, -1));
 
         welcome = new TextView(this);
-        welcome.setText("全球电视  1.2.1\n\n已内置124个入口：央视全套公开直播入口、部分省级台官方网页入口 + 国际公开频道\n\n中国大陆IP专区：央视及部分省级广电官方页面；海外网络可能需要中国大陆节点\n\n普通Wi-Fi直连专区：99条国际公开HLS频道通过云端首段检查；在中国大陆仍可能受网络或地区限制\n\n请在左侧先选线路分区，再选国家和频道\n\n遥控器：方向键选择，确认键播放");
+        welcome.setText("全球电视  1.3.0\n\n内置124个频道/官方入口\n\n中国大陆IP专区：央视与部分地方广电官方页面\n\n普通Wi-Fi直连专区：国际公开直播流；在不同网络和地区的可用性可能不同\n\n若播放一直转圈，请先点击左上角“网络检测”，查看基础网络和直播服务器是否可达\n\n遥控器：方向键选择，确认键播放；失败后可点击播放区重试");
         welcome.setTextColor(Color.rgb(190, 205, 220));
         welcome.setTextSize(18);
         welcome.setGravity(Gravity.CENTER);
